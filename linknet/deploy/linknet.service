@@ -1,0 +1,18 @@
+[Unit]
+Description=linknet 双公网 IP 组网隧道
+Documentation=https://example.invalid/linknet
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/linknet up -c /etc/linknet/config.yaml
+Restart=always
+RestartSec=2
+# 仅授予创建/配置 TUN 所需的最小能力，可按需改为 User=root
+User=root
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

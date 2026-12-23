@@ -1,0 +1,37 @@
+node:
+  name: node-a
+  # 由 `linknet genkey` 生成，保留在本机，不要发给对端
+  private_key: "替换为本机 genkey 输出的 private_key"
+  # 两端都要在公网防火墙放行该 UDP 端口
+  listen: 0.0.0.0:51820
+
+interface:
+  name: linknet0
+  # 本节点的虚拟 IP；两端需在同一虚拟网段
+  address: 10.8.0.1/24
+  mtu: 1420
+  # 启动时自动把 peers.allowed_ips 添加为系统路由
+  auto_routes: true
+
+peers:
+  - name: node-b
+    # node-b 用 `linknet genkey` 生成的公钥
+    public_key: "替换为 node-b 的 public_key"
+    # node-b 的公网 IP:端口
+    endpoint: 203.0.113.20:51820
+    # 本机发往这些网段的流量走 node-b：
+    # 10.8.0.2/32 是 node-b 的虚拟 IP；192.168.2.0/24 是 node-b 所在内网
+    allowed_ips:
+      - 10.8.0.2/32
+      - 192.168.2.0/24
+    # 空闲时每 25 秒发送一次加密保活报文
+    keepalive: 25s
+    # 可选：两端填写相同的预共享密钥，作为额外的身份校验
+    # preshared_key: ""
+
+# 只读状态面板，默认仅本机可访问
+status:
+  listen: 127.0.0.1:51821
+  enabled: true
+
+log_level: info

@@ -1,0 +1,25 @@
+node:
+  name: node-b
+  private_key: "替换为本机 genkey 输出的 private_key"
+  listen: 0.0.0.0:51820
+
+interface:
+  name: linknet0
+  address: 10.8.0.2/24
+  mtu: 1420
+  auto_routes: true
+
+peers:
+  - name: node-a
+    public_key: "替换为 node-a 的 public_key"
+    endpoint: 203.0.113.10:51820
+    allowed_ips:
+      - 10.8.0.1/32
+      - 192.168.1.0/24
+    keepalive: 25s
+
+status:
+  listen: 127.0.0.1:51821
+  enabled: true
+
+log_level: info
